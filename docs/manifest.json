@@ -1,0 +1,130 @@
+{
+  "index.html": {
+    "index.html": {
+      "bytes": 2034,
+      "sha256": "9e860d6fc402bc7f6ebb983eb6f4b0870662d3a55a08844dcb602350fc5f28f3"
+    },
+    "coast.css": {
+      "bytes": 2661,
+      "sha256": "3023c9e1ca1f5b92ad5b1b77cad15f3677a64ecd14cf3acfc7eea9e78bc60e8e"
+    },
+    "coast.js": {
+      "bytes": 300,
+      "sha256": "c38ae77e2c9597c69256415941c609715dbc8aeea2b2ff94259e1e263c62eb80"
+    },
+    "images/small-0.webp": {
+      "bytes": 217602,
+      "sha256": "e01d2cdc6196bf6e1fdccbdf0998de4c0a0cc64c4ab81eb220abcd26eeccc817"
+    },
+    "images/small-1.webp": {
+      "bytes": 166124,
+      "sha256": "cd13741ae7fb4f9a5e26d22a835568491c220a84acd0ee73cca7016d875be987"
+    },
+    "images/small-2.webp": {
+      "bytes": 54754,
+      "sha256": "04b70fcc4c4524fd50c63d3fe500334f63dd21f4fdacce6b5e8ef8e637528131"
+    },
+    "images/small-3.webp": {
+      "bytes": 53424,
+      "sha256": "522522bbe469c5b38ed54a7d9bf1951348f02ce0564d930f56c6e202fce50033"
+    }
+  },
+  "globalping-light.html": {
+    "globalping-light.html": {
+      "bytes": 1424,
+      "sha256": "e4ffe46d99e9d90ec2d4a743f9859906aee70d87a0948780f01037fbef49e5e1"
+    }
+  },
+  "globalping-story.html": {
+    "globalping-story.html": {
+      "bytes": 2397,
+      "sha256": "eb952c134d0dca8db4df15a826b87184fe2ab89fcb8d8715385ff2f9671260ac"
+    },
+    "coast.css": {
+      "bytes": 2661,
+      "sha256": "3023c9e1ca1f5b92ad5b1b77cad15f3677a64ecd14cf3acfc7eea9e78bc60e8e"
+    },
+    "coast.js": {
+      "bytes": 300,
+      "sha256": "c38ae77e2c9597c69256415941c609715dbc8aeea2b2ff94259e1e263c62eb80"
+    },
+    "images/story-0.webp": {
+      "bytes": 452152,
+      "sha256": "fbbe3f598179106c2ce337c1b411aee00a8e244fac6aff905a506b1877c99eb9"
+    },
+    "images/story-1.webp": {
+      "bytes": 688226,
+      "sha256": "a4646580e54ddb0b8cb0279544f16f679a156902b5033f19c8b2eff35b662ff6"
+    },
+    "images/story-2.webp": {
+      "bytes": 191760,
+      "sha256": "b3046ca39bb5012f45342b4c402a1a96334a6e0596ce09420bfc439e5aeb4cc6"
+    },
+    "images/story-3.webp": {
+      "bytes": 173188,
+      "sha256": "50cb72013244674f6a7df2c6a0e67ccb3acd2f7faf70f43121890485bd758878"
+    },
+    "images/story-4.webp": {
+      "bytes": 230934,
+      "sha256": "47335412c4a631da3217c5e93de6808b8d1e9887adce3df1fdf38f7acb1b169b"
+    },
+    "images/story-5.webp": {
+      "bytes": 235442,
+      "sha256": "c16bdd981b1aa22344720d2924dacdccac0a7cf37088178eb1031e1a28cc45d4"
+    }
+  },
+  "globalping-gallery.html": {
+    "globalping-gallery.html": {
+      "bytes": 3204,
+      "sha256": "0033353febf948e4b5f618c8f6c153ec356d8ce1dcda5c72e3dc495bd4e295c0"
+    },
+    "coast.css": {
+      "bytes": 2661,
+      "sha256": "3023c9e1ca1f5b92ad5b1b77cad15f3677a64ecd14cf3acfc7eea9e78bc60e8e"
+    },
+    "coast.js": {
+      "bytes": 300,
+      "sha256": "c38ae77e2c9597c69256415941c609715dbc8aeea2b2ff94259e1e263c62eb80"
+    },
+    "images/large-0.webp": {
+      "bytes": 665492,
+      "sha256": "e5f50f4021efa7d086a9e129ecf9ca7c046af00c6db0a341d2197761a6e33c6b"
+    },
+    "images/large-1.webp": {
+      "bytes": 1098486,
+      "sha256": "308c827a7b23cb242556b1cb19f21ce0fdd7f45556028089a0655fd9333d1133"
+    },
+    "images/large-2.webp": {
+      "bytes": 357452,
+      "sha256": "8eef24acd91a601910088c7ee0fadaaaa8c28637f37a50d3e9b1b4c35c4814b1"
+    },
+    "images/large-3.webp": {
+      "bytes": 444270,
+      "sha256": "89c5fd3d48d9f86a29b4899515524f0e6fcdc6e1aab43010dab78119494115f6"
+    },
+    "images/large-4.webp": {
+      "bytes": 583092,
+      "sha256": "51ef21a0c190ce5e595126ad26c75b18cf63173d3996f4f6c590904acb4d0401"
+    },
+    "images/large-5.webp": {
+      "bytes": 414386,
+      "sha256": "b5169f294d66e2f34a90aa3c77374b65cea8711847c35660fb240891f3cec05b"
+    },
+    "images/large-6.webp": {
+      "bytes": 507848,
+      "sha256": "790013b45ab03ba60c1cdbda2d66039ab1df5ed56f1bb8a2471c9cb194965b4e"
+    },
+    "images/large-7.webp": {
+      "bytes": 365346,
+      "sha256": "6f14ad85f472dbb02bdd89c33d382d1c46ccf87e45746cacb97098371a8e044d"
+    },
+    "images/large-8.webp": {
+      "bytes": 390430,
+      "sha256": "48d42097d1b3611db63584afff5e524652343e87448ec61516e0bcbea9757c9d"
+    },
+    "images/large-9.webp": {
+      "bytes": 196278,
+      "sha256": "980c41f9dc593181fe182e2d20b4ce8311f583fadc623b0b9cf3015f7aa8db86"
+    }
+  }
+}

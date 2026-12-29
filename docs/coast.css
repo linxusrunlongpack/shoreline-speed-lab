@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f8f7f1;
+  color: #163e43;
+  font: 16px/1.7 system-ui, "PingFang SC", sans-serif;
+}
+header, main, footer { width: min(1190px, 90%); margin: auto }
+header, footer, nav, .brand, .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+header { min-height: 88px }
+.brand { gap: 12px; font-size: 22px; font-weight: 750; letter-spacing: .09em }
+.mark {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: linear-gradient(#db6c39 0 43%,transparent 43% 50%,#125b62 50% 62%,transparent 62% 69%,#125b62 69% 81%,transparent 81% 88%,#125b62 88%);
+}
+a { color: inherit; text-decoration: none }
+nav { gap: 28px; font-size: 14px }
+nav a { padding: 7px 0; border-bottom: 2px solid transparent }
+nav a:hover, nav [aria-current] { border-color: #db6c39 }
+.cover { position: relative; isolation: isolate; overflow: hidden; color: white; background: #14565a }
+.cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(1,32,37,.71), transparent 86%);
+}
+.intro { padding: clamp(48px,7vw,97px) 6% }
+.label { font: bold 12px/1.5 system-ui; letter-spacing: .22em; text-transform: uppercase }
+h1, h2, h3 { font-family: "Songti SC", "Noto Serif CJK SC", serif; margin: 0; line-height: 1.35 }
+h1 { font-size: clamp(38px,5.2vw,76px); letter-spacing: .05em; margin: 24px 0 13px }
+.intro p { max-width: 29em; margin: 0 0 30px; font-size: clamp(15px,1.5vw,19px) }
+.intro a { display: inline-block; padding: 11px 22px; background: #fffdf7; color: #123d43; font-size: 14px }
+.intro a:hover { background: #f7dcc3 }
+.heading { margin: 50px 0 21px }
+h2 { font-size: 30px }
+.heading button { border: 0; background: none; cursor: pointer; color: inherit; text-decoration: underline; text-underline-offset: 4px }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px 22px }
+article { min-width: 0 }
+article img { width: 100%; height: auto; display: block; aspect-ratio: 5/3; object-fit: cover }
+h3 { margin: 15px 0 6px; font-size: 23px }
+article p { color: #4b6262; font-size: 15px; margin: 0 }
+footer { border-top: 1px solid #cdd6cf; margin-top: 56px; padding: 22px 0; color: #526b69; font-size: 13px }
+footer a { text-decoration: underline }
+@media (max-width: 700px) {
+  header { flex-direction: column; gap: 10px; padding: 17px 0 }
+  nav { gap: 17px; font-size: 13px }
+  .grid { grid-template-columns: 1fr }
+  .intro { padding: 42px 7% }
+  .heading { margin-top: 32px }
+  footer { flex-wrap: wrap }
+}
