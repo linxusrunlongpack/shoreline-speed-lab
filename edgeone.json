@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "docs",
+  "buildCommand": "node -e \"require('node:fs').accessSync('docs/index.html')\""
+}
