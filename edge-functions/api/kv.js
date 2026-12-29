@@ -1,5 +1,5 @@
-const headers = { 'Cache-Control': 'private, no-store' }
-const reply = (status, result) => Response.json({ result }, { status, headers })
+const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' }
+const reply = (status, result) => new Response(JSON.stringify({ result }), { status, headers })
 
 export async function onRequest({ request, env }) {
   if (request.method !== 'POST') return reply(405, 'post_only')
