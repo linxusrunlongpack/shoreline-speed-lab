@@ -65,7 +65,7 @@ def page(name, assets):
 <title>海岸图志 · ''' + PAGES[name] + '</title>'
     if not assets:
         text = ''.join(f'<h2>{title}</h2><p>{desc}</p>' for _, title, desc in PHOTOS[1:])
-        return head + f'</head><body><nav>{nav}</nav><main><h1>海岸图志</h1>{text}</main></body></html>'
+        return head + f'</head><body><nav>{nav}</nav><main><h1>海岸图志</h1>{text}</main></body></html>\n'
     cards = []
     for i, asset in enumerate(assets[1:], 1):
         _, title, desc = PHOTOS[i]
