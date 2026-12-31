@@ -122,3 +122,22 @@ dialog{padding:36px 24px 16px}
 }
 @media(max-width:359px){h1{font-size:15px}.panda{width:27px;height:27px}header .blue{padding:0 10px;gap:5px;font-size:13px}.where{font-size:15px}.rail .when span,.rail .when strong{font-size:13px}.dock .blue{padding:0 13px}.maplink{font-size:14px}.rail{column-gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1 a{white-space:nowrap}
+@media(max-width:470px){
+h1{font-size:clamp(14px,4.1vw,18px);letter-spacing:-.65px}
+.panda{width:29px;height:29px}
+header .blue{font-size:14px;min-height:38px;padding-inline:11px;gap:5px}
+}
+@media(max-width:375px){h1{letter-spacing:-.55px}.panda{height:26px;width:26px}header .blue{font-size:13px;padding-inline:10px}header .blue .i{display:none}}
+@media(max-width:340px){.panda{display:none}}
+
+.actions{gap:9px;flex-wrap:wrap}.actions>*{padding-inline:17px;font-size:15px;white-space:nowrap}
+dialog .maplink{font-weight:500;color:var(--ink);line-height:1.6;margin:3px 0 11px;letter-spacing:-.2px}
+.mapchoices{display:flex;gap:22px;align-items:center}
+.mapchoices a{color:var(--blue);font-size:15px;padding:0;min-height:40px;border:0;gap:5px;font-weight:500}
+.mapchoices .i{height:16px;width:16px}
+.dial{margin-top:13px}
+@media(max-width:1100px){.actions>*{padding-inline:10px;gap:5px;font-size:14px}}
+@media(max-width:970px){.actions>*{padding-inline:7px;font-size:14px;flex:1;gap:4px}.actions{gap:6px}.actions .i{width:16px;height:16px}}
+@media(max-width:374px){.actions>*{padding-inline:4px;font-size:13px}.actions .i{width:14px;height:14px}.actions{gap:4px}}
+

@@ -4,7 +4,7 @@ const all = q => document.querySelectorAll(q);
 const photos=[
  ['ph-26-interior','蓝色桌面和后方的吧台'],
  ['ph-32-table-detail','桌边的计时器和手牌'],
- ['ph-43-night-sign','夜里的 PANDA HOPE 招牌'],
+ ['ph-43-night-sign','夜里亮起的酒馆招牌'],
  ['ph-37-entrance','白天的新厦路4号113房沿街入口']
 ];
 const sets=[[0,1,'店里'],[1,0,'桌边'],[2,3,'门口']];
@@ -16,7 +16,7 @@ function rotate(step){
  for(const [selector,id] of [['#cover',big],['#detail',small]]){
   const image=one(selector);
   image.src='images/'+photos[id][0]+'.webp';
-  image.alt='Panda Hope德州酒馆 · '+photos[id][1];
+  image.alt='PANDAHOPE·BAR德州酒馆 · '+photos[id][1];
  }
  one('#caption').textContent=caption;
 }
@@ -38,7 +38,7 @@ all('[data-doortime]').forEach(button=>button.addEventListener('click',()=>{
  const day=button.dataset.doortime==='day';
  const img=one('#front');
  img.src=day?'images/ph-37-entrance.webp':'images/ph-43-night-sign.webp';
- img.alt=day?'新厦路4号113房沿街入口，白色 PANDA HOPE 立体招牌':'夜间亮起的 PANDA HOPE 招牌';
+ img.alt=day?'新厦路4号113房沿街入口，白色立体字招牌':'夜间亮起的酒馆招牌';
  img.style.objectPosition=day?'50% 49%':'50% 35%';
  all('[data-doortime]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
 }));
