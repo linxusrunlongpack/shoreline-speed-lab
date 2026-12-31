@@ -1,4 +1,4 @@
 {
   "outputDirectory": "docs",
-  "buildCommand": "node -e \"require('node:fs').accessSync('docs/index.html')\""
+  "buildCommand": "node -e \"const fs=require('node:fs');fs.accessSync('docs/index.html');fs.cpSync('previews/panda','docs/panda',{recursive:true})\""
 }
