@@ -1,23 +1,27 @@
 "use strict";
 const one = q => document.querySelector(q);
 const all = q => document.querySelectorAll(q);
-const slides=[
- ["ph-26-interior","酒馆全景","金平店内景，暖光下的蓝色桌面、座位与吧台"],
- ["ph-32-table-detail","桌边一刻","蓝色桌面和 Panda Hope 标志"],
- ["ph-43-night-sign","夜间招牌","夜里亮起的 PANDA HOPE 招牌"]
+const photos=[
+ ['ph-26-interior','蓝色桌面和后方的吧台'],
+ ['ph-32-table-detail','桌边的计时器和手牌'],
+ ['ph-43-night-sign','夜里的 PANDA HOPE 招牌'],
+ ['ph-37-entrance','白天的新厦路4号113房沿街入口']
 ];
+const sets=[[0,1,'店里'],[1,0,'桌边'],[2,3,'门口']];
 let current=0;
-function rotate(step) {
- current=(current+step+slides.length)%slides.length;
- const [name,caption,alt]=slides[current];
+function rotate(step){
+ current=(current+step+sets.length)%sets.length;
+ const [big,small,caption]=sets[current];
  one('#room').dataset.slide=String(current);
- one('#cover').src='images/'+name+'.webp';
- one('#cover').alt=alt;
- one('#slideTitle').textContent=caption;
- one('#num').textContent=String(current+1).padStart(2,'0');
+ for(const [selector,id] of [['#cover',big],['#detail',small]]){
+  const image=one(selector);
+  image.src='images/'+photos[id][0]+'.webp';
+  image.alt='Panda Hope德州酒馆 · '+photos[id][1];
+ }
+ one('#caption').textContent=caption;
 }
 all('[data-step]').forEach(button=>button.addEventListener('click',()=>rotate(Number(button.dataset.step))));
-one('.gallery').addEventListener('keydown',ev=>{
+one('.browse').addEventListener('keydown',ev=>{
  if (ev.key==='ArrowRight') rotate(1);
  if (ev.key==='ArrowLeft') rotate(-1);
 });
@@ -34,7 +38,7 @@ all('[data-doortime]').forEach(button=>button.addEventListener('click',()=>{
  const day=button.dataset.doortime==='day';
  const img=one('#front');
  img.src=day?'images/ph-37-entrance.webp':'images/ph-43-night-sign.webp';
- img.alt=day?'金平店沿街入口，白色 PANDA HOPE 立体招牌':'夜间亮起的 PANDA HOPE 招牌';
+ img.alt=day?'新厦路4号113房沿街入口，白色 PANDA HOPE 立体招牌':'夜间亮起的 PANDA HOPE 招牌';
  img.style.objectPosition=day?'50% 49%':'50% 35%';
  all('[data-doortime]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
 }));
@@ -43,7 +47,7 @@ function schedule(now=Date.now()){
  const previous=bj.getUTCHours()<3;
  if(previous)bj.setUTCDate(bj.getUTCDate()-1);
  const weekend=[6,0].includes(bj.getUTCDay());
- return {label:previous?'本场营业时间':'今日营业时间',time:(weekend?'15:30':'19:00')+' – '+(previous?'今日':'次日')+' 03:00'};
+ return {label:previous?'昨晚至今晨':'今天营业',time:(weekend?'15:30':'19:00')+' – '+(previous?'今日':'次日')+' 03:00'};
 }
 function refresh(){
  const {label,time}=schedule();
@@ -79,6 +83,6 @@ if ('IntersectionObserver' in window) {
  const observer=new IntersectionObserver(([entry])=>{
   dock.classList.toggle('show',entry.boundingClientRect.bottom<=0);
  });
- observer.observe(one('.hero .actions'));
+ observer.observe(one('header'));
 } else dock.classList.add('show');
 
