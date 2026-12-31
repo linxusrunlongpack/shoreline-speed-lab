@@ -1,6 +1,7 @@
 "use strict";
 const one = q => document.querySelector(q);
 const all = q => document.querySelectorAll(q);
+if(one("#room")) {
 const photos = [
   {"n":30,"src":"images/ph-30-night-art.webp","width":1672,"height":940,"name":"蓝桌之夜 · 人物插画","alt":"汕头 PANDAHOPE·BAR德州酒馆的蓝色长桌和吧台，活动照中的人物已卡通化"},
   {"n":32,"src":"images/ph-32-table-detail.webp","width":1080,"height":1920,"name":"桌边的计时器","alt":"蓝色桌面上摆着计时器、手牌和饮品"},
@@ -89,6 +90,7 @@ all('[data-doortime]').forEach(button=>button.addEventListener('click',()=>{
   one('#front').style.objectPosition=day?'50% 49%':'50% 35%';
   all('[data-doortime]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
 }));
+}
 function schedule(now=Date.now()){
  const bj=new Date(now+8*3600000);
  const previous=bj.getUTCHours()<3;
@@ -132,4 +134,130 @@ if ('IntersectionObserver' in window) {
  });
  observer.observe(one('header'));
 } else dock.classList.add('show');
+
+const tour=one('#tour');
+if(tour) {
+ const screen=tour.querySelector('video');
+ const toggle=one('.film-toggle'),seek=one('.filmctrl input'),elapsed=one('#elapsed');
+ screen.controls=false;
+ const playback=()=>{
+  if(screen.readyState && screen.currentTime>=screen.duration-0.05){
+   screen.currentTime=0;
+   screen.play().catch(()=>{toggle.textContent='播放'});
+   return;
+  }
+  if(screen.paused)screen.play().catch(()=>{toggle.textContent='播放'});
+  else screen.pause();
+ };
+ toggle.addEventListener('click',playback);
+ screen.addEventListener('click',playback);
+ screen.addEventListener('play',()=>{toggle.textContent='暂停'});
+ screen.addEventListener('pause',()=>{toggle.textContent=screen.ended?'重播':'播放'});
+ screen.addEventListener('ended',()=>{toggle.textContent='重播'});
+ screen.addEventListener('timeupdate',()=>{
+  const value=screen.currentTime;
+  seek.value=value;
+  elapsed.textContent='0:'+String(Math.floor(value)).padStart(2,'0');
+ });
+ seek.addEventListener('input',()=>{if(screen.readyState)screen.currentTime=Number(seek.value)});
+ screen.addEventListener('error',()=>{if(tour.open)toggle.textContent='重试'});
+ all('[data-film]').forEach(link=>link.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||typeof tour.showModal!=='function')return;
+  e.preventDefault();
+  tour.showModal();
+  screen.poster='images/ph-37-entrance.webp';
+  screen.src=link.href;
+  toggle.textContent='播放';
+  screen.play().catch(()=>{toggle.textContent='播放'});
+ }));
+ tour.addEventListener('close',()=>{screen.pause();screen.removeAttribute('src');screen.removeAttribute('poster');screen.load()});
+ tour.addEventListener('click',event=>{
+  if(event.target!==tour)return;
+  const r=tour.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)tour.close();
+ });
+}
+// Dates refer to the evening on which service starts. All instants use UTC+08:00.
+const dayMs=86400000, zone=28800000;
+function localParts(ms) {
+ const date=new Date(ms+zone),mm=date.getUTCMonth()+1,d=date.getUTCDate(),w=date.getUTCDay();
+ const day='周'+'日一二三四五六'[w];
+ return {abbr:mm+'/'+d,day,w,full:mm+'月'+d+'日（'+day+'）',time:date.toISOString().slice(11,16)};
+}
+function upcoming(now) {
+ const sets=[];
+ const start=Math.floor((now+zone-3*3600000)/dayMs)*dayMs-zone;
+ for(let i=0;sets.length<7;i++){
+  const midnight=start+i*dayMs;
+  const meta=localParts(midnight);
+  const opens=midnight+([0,6].includes(meta.w)?15.5:19)*3600000;
+  const closes=midnight+27*3600000;
+  const slots=[];
+  for(let at=opens;at<closes;at+=1800000)if(at>=now)slots.push(at);
+  if(slots.length)sets.push({...meta,midnight,opens,closes,slots});
+ }
+ return sets;
+}
+function listings(period,now) {
+ return (window.venueEvents||[]).filter(event=>{
+  const from=Date.parse(event.start),end=Date.parse(event.end);
+  return event.title && from>=period.opens && from<period.closes && end>from && end<=period.closes && end>now;
+ }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+}
+if (one('#daystrip')){
+ const strip=one('#daystrip'),select=one('#arrival'),guests=one('#people'),box=one('#events');
+ let periods=[],chosen;
+ function updateText(){
+  const slot=Number(select.value),p=localParts(slot);
+  const count=guests.value==='10'?'10 人及以上':guests.value+' 人';
+  const when=p.full+' '+p.time;
+  const directions='汕头市金平区新厦路4号113房，沿街找 PANDA HOPE 招牌。';
+  const note=when+'，约在 PANDAHOPE·BAR德州酒馆见面怎么样？\n预计 '+count+'，座位还要电话确认。\n'+directions+'\n高德地图 https://surl.amap.com/1rg50CNMIgPk';
+  one('#invitation').textContent=note;
+  one('#clipPlan').dataset.copy=note;
+  const copied=one('#clipPlan');
+  if(copied.textContent==='已复制')copied.textContent='复制邀约';
+  one('#forStaff').textContent='“你好，'+when+' 想到店，预计 '+count+'。请问有位置吗？当天有什么活动，费用怎么算？”';
+ }
+ function choose(period,keep){
+  chosen=period;
+  [...strip.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(periods[i]===chosen)));
+  one('#hoursSelected').textContent=period.full+'　'+localParts(period.opens).time+' 至次日 03:00';
+  select.replaceChildren();
+  for(const at of period.slots){
+   const p=localParts(at);
+   const afterMidnight=at>=period.midnight+dayMs;
+   select.add(new Option((afterMidnight?p.abbr+' 凌晨 ':'')+p.time,String(at)));
+  }
+  if(period.slots.includes(keep))select.value=String(keep);
+  box.replaceChildren();
+  for(const event of listings(period,Date.now())){
+   const el=document.createElement('p');
+   const when=x=>{const p=localParts(Date.parse(x));return p.abbr+' '+p.time};
+   el.textContent=event.title+'　'+when(event.start)+' 至 '+when(event.end)+(event.note?'　'+event.note:'');
+   box.append(el);
+  }
+  box.hidden=!box.childElementCount;
+  updateText();
+ }
+ function redraw(){
+  const next=upcoming(Date.now()),keep=Number(select.value);
+  if(periods.length&&next[0].slots[0]===periods[0].slots[0]&&
+    listings(chosen,Date.now()).length===box.childElementCount)return;
+  periods=next;
+  strip.replaceChildren();
+  for(const p of periods){
+   const b=document.createElement('button'),label=document.createElement('strong');
+   b.type='button';b.textContent=p.day;label.textContent=p.abbr;b.append(label);
+   b.addEventListener('click',()=>choose(p,Number(select.value)));
+   strip.append(b);
+  }
+  choose(periods.find(p=>p.midnight===chosen?.midnight)||periods[0],keep);
+ }
+ redraw();
+ guests.addEventListener('change',updateText);
+ select.addEventListener('change',updateText);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)redraw()});
+ setInterval(redraw,30000);
+}
 

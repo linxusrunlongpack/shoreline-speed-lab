@@ -227,3 +227,153 @@ nav [href="#coffee"]{display:none}
 @media(max-width:370px){.gallery h2{font-size:25px}.allshots{font-size:12px;gap:4px}.hello p{font-size:15px}}
 @media(max-height:480px){#viewer[open]{gap:3px}.viewer-top,.viewer-bottom{padding:0}.labels{flex-direction:row;align-items:center}}
 
+/* On-site guides and planning */
+header nav{gap:clamp(17px,2.3vw,38px)}
+.subbrand{font-size:21px;letter-spacing:-.85px;font-weight:750;line-height:1;white-space:nowrap}
+.subbrand>a{gap:10px}
+[aria-current=page]{color:var(--blue)}
+.subpage header{border-bottom:1px solid var(--rule)}
+.gallery-tools,.film-link,.guide-actions{display:flex;align-items:center;gap:26px}
+.film-link{font-weight:600;font-size:16px;gap:8px;min-height:44px}
+.film-link .i{color:var(--blue);width:23px;height:23px}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:10%;align-items:end;margin-top:clamp(45px,5vw,85px)}
+.attribution,.quiet{color:var(--grey);font-size:15px}
+blockquote{font-size:clamp(26px,2.5vw,40px);font-weight:650;letter-spacing:-.04em;line-height:1.42;margin:14px 0 0 -.48em;max-width:20em;text-wrap:balance}
+.about>p,.meetup p,.submain p:not(.quiet,.limit,.crumb){font-size:clamp(16px,1.3vw,19px);color:#c6c7cd;line-height:1.85}
+.first{border-top:1px solid var(--rule)}
+.under.read{display:inline-flex;gap:12px}
+.barlist{margin-top:30px}
+.barlist div:last-child{border-bottom:1px solid var(--rule)}
+.barlist dd{color:#d5d6db}
+.vcopy h3{margin:32px 0 0}
+.vcopy h3+p{margin-top:6px}
+.vcopy .under + small{margin-top:15px}
+.vshots{aspect-ratio:auto;align-self:stretch;min-height:clamp(340px,43vw,695px)}
+.meetup{padding-block:clamp(52px,6vw,110px);display:flex;gap:34px;justify-content:space-between;align-items:center}
+.meetup p{margin-top:17px}.meetup h2,.guideband h2,.costband h2{font-size:clamp(32px,3.6vw,60px)}
+.meetup a{flex:none;white-space:nowrap;min-height:52px}
+#tour{width:min(92vw,60vh,590px);padding:0;background:#0e0e10;max-height:96vh;max-height:96dvh}
+#tour .viewer-top{padding:9px 12px 9px 17px;font-size:15px}
+#tour .dismiss{position:static;width:38px;height:34px}
+#tour video{display:block;width:100%;height:auto;max-height:calc(94vh - 100px);max-height:calc(94dvh - 100px);background:#000}
+.moviefile{display:flex;min-height:40px;color:var(--blue);font-size:14px}
+.moviefile svg{width:16px}
+.crumb{padding:30px 0;color:#c6c7cd;font-size:15px}
+.crumb .i{width:17px}
+.leadguide,.costband,.wayfinder,.planning,.invitegrid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.leadguide,.invitegrid{padding:clamp(12px,2vw,32px) 0 clamp(58px,6vw,100px)}
+.submain h1{font-size:clamp(44px,5.2vw,82px);line-height:1.16;letter-spacing:-.055em;text-wrap:balance}
+.submain h1+p,.costband h2+p,.wayfinder p,.planning p,.limit{margin-top:20px;max-width:32em}
+.limit{color:var(--blue);font-size:15px}
+.filmcover,.pair a{position:relative;overflow:hidden;justify-content:flex-start;align-items:flex-end}
+.filmcover{aspect-ratio:1.5}
+.filmcover img,.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.filmcover span,.pair span{position:relative;margin:16px;display:inline-flex;align-items:center;gap:8px;color:white;padding:9px 14px;background:#000d;font-size:15px}
+.filmcover span .i{color:#a5bdff}
+.guideband,.costband{padding:clamp(54px,6vw,108px) 0;border-top:1px solid var(--rule)}
+.sequence{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:40px 0 0;padding:0;counter-reset:step}
+.sequence li{border-top:1px solid #676973;padding-top:20px;counter-increment:step}
+.sequence li::before{content:counter(step,decimal-leading-zero);font-size:26px;font-weight:700;color:var(--blue);letter-spacing:-.04em}
+.sequence h3{margin:18px 0 9px}
+.costband,.planning,.invitegrid{align-items:start}
+.cutaway,.meetart{width:100%;height:auto;aspect-ratio:1.52;object-fit:cover;object-position:50% 40%;margin-top:32px}
+.priceguide h3{margin:23px 0 6px;padding-top:19px;border-top:1px solid var(--rule)}
+.priceguide h3:first-child{border:0;margin-top:0;padding-top:0}
+.priceguide p a{color:var(--blue);font-size:inherit;gap:3px}.priceguide p .i{width:15px}
+.priceguide .blue,.guide-actions{margin-top:26px}
+.guide-actions{gap:10px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair a{aspect-ratio:.71}
+.pair span{font-size:14px;gap:4px;margin:10px;padding:6px 10px}
+.pair span .i{width:16px}
+.invitegrid{grid-template-columns:.98fr 1.02fr;gap:6%}
+.invitelead h1{font-size:clamp(37px,4.4vw,68px)}
+.meetart{aspect-ratio:1.3;object-position:50% 35%}
+.planner h2{font-size:clamp(28px,2.6vw,40px);margin-bottom:11px}
+#daystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:19px 0 13px}
+#daystrip button{border:1px solid var(--rule);display:flex;flex-direction:column;gap:5px;padding:11px 1px;color:var(--grey);font-size:14px;font-variant-numeric:tabular-nums}
+#daystrip button strong{font-size:16px;font-weight:600;color:white}
+#daystrip button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:white}
+#daystrip button:hover{border-color:#a5bafd}
+.planner #hoursSelected{color:var(--blue);font-size:16px}
+.picker{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:23px 0}
+.picker label{display:block;color:#cbccd1;font-size:15px}
+.picker select{margin-top:8px;width:100%;min-width:0;min-height:48px;border:1px solid #4c4d52;background:#151517;padding:7px 10px;color:white;font:inherit;font-size:16px;border-radius:2px}
+#events{border-left:3px solid var(--blue);padding-left:14px;margin:18px 0}
+.message-box{padding:23px;background:#141416;border-top:2px solid var(--blue)}
+.message-box h3{font-size:20px;margin-bottom:9px}
+.message-box #invitation{font-size:16px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere;color:#e0e0e5}
+.message-box button{margin-top:19px;width:100%}
+.note{margin:16px 0 0}
+.planner .under{margin-top:16px}
+.planning h2{font-size:clamp(29px,2.7vw,44px)}
+.subpage footer{border-top:1px solid var(--rule)}
+@media(max-width:1030px){
+header nav{gap:16px}.navlink{font-size:14px}
+.subbrand{font-size:17px}.subbrand>a{gap:6px}
+#daystrip{gap:4px}#daystrip button strong{font-size:14px}
+.invitegrid{grid-template-columns:.85fr 1.15fr;gap:5%}
+.guide-actions a{padding-inline:12px;font-size:14px}
+.sequence{gap:3%}.sequence h3{font-size:20px}
+}
+@media(min-width:761px) and (max-width:940px){
+header nav [href$="#coffee"],header nav [href$="#gallery"]{display:none}
+.about{gap:6%}.vshots{min-height:370px;aspect-ratio:1;align-self:center;width:100%}
+.barlist div{font-size:15px}.barlist{margin-top:20px}
+.vcopy h3{margin-top:18px}
+.planner .quiet{font-size:14px}.picker select{font-size:14px}
+}
+@media(max-width:760px){
+header nav{gap:0}.subbrand{font-size:clamp(14px,4.1vw,18px);letter-spacing:-.65px}
+.gallery-head{display:block}.gallery-tools{gap:21px;justify-content:flex-start;margin-top:12px}
+.gallery-tools a{font-size:14px;gap:7px;min-height:37px}.gallery-tools .film-link .i{width:18px}
+.intro{margin-top:8px}
+.about,.leadguide,.costband,.wayfinder,.planning,.invitegrid,.sequence{grid-template-columns:1fr;gap:26px}
+.about{margin-top:36px;gap:18px}
+blockquote{font-size:clamp(22px,5.9vw,29px);margin-left:0}
+.about>p,.meetup p,.submain p:not(.limit,.quiet,.crumb){font-size:15.5px}
+.attribution{font-size:14px}
+.hello p{font-size:16px}.under.read{margin-top:16px;font-size:15px}.withfriends{margin-top:23px}
+.vshots{aspect-ratio:1.34;min-height:0}.barlist{margin-top:18px}.barlist div{font-size:15px;padding:11px 0}
+.vcopy h3{margin-top:25px}.vcopy h3+p{margin-top:6px}
+.meetup{display:block;padding:41px 0}.meetup h2{font-size:30px}.meetup p{margin-top:12px}
+.meetup a{min-height:45px;margin-top:22px}
+.dock.show{gap:7px}.dock a{font-size:14px}.dock .blue{font-size:14px;padding:0 12px;gap:5px}
+.crumb{padding:20px 0;font-size:14px}.submain h1{font-size:clamp(38px,9.1vw,60px)}
+.submain h1+p,.wayfinder p,.planning p,.limit,.costband h2+p{margin-top:14px}
+.limit{font-size:14px}
+.leadguide,.invitegrid{padding:8px 0 42px}
+.guideband,.costband{padding:42px 0}
+.guideband h2,.costband h2{font-size:29px}
+.sequence{margin-top:22px;display:grid;gap:20px}
+.sequence li{padding:15px 0 0 42px;position:relative}
+.sequence li::before{position:absolute;left:0;top:12px;font-size:21px}
+.sequence h3{margin:0 0 7px;font-size:18px}
+.cutaway{margin-top:20px;aspect-ratio:1.95}
+.guide-actions{gap:8px}.guide-actions a{padding:0 12px;font-size:14px}
+.invitelead h1{font-size:clamp(31px,8.2vw,45px)}
+.invitelead .meetart{display:none}
+.planner{min-width:0}.planner h2{font-size:24px}.quiet{font-size:14px}
+#daystrip{gap:4px;margin:15px 0 10px}
+#daystrip button{padding:9px 0;font-size:13px;gap:4px}
+#daystrip button strong{font-size:13px}
+.picker{margin:16px 0;gap:8px}.picker select{padding:7px 4px}
+.message-box{padding:17px}.message-box #invitation{font-size:15px}
+.planning{gap:34px}
+}
+@media(max-width:375px){
+.subbrand{letter-spacing:-.55px}
+.dock a{font-size:13px}.dock .blue{font-size:13px;padding:0 9px}
+.dock .blue .i{display:none}
+#daystrip{gap:2px}#daystrip button strong{font-size:12px}
+.picker select{font-size:14px}.guide-actions a{padding:0 7px;font-size:13px}
+}
+
+.filmctrl{display:flex;align-items:center;gap:9px;background:#141417;font-variant-numeric:tabular-nums;padding:3px 8px;font-size:14px}
+.filmctrl input{flex:1;min-width:40px;accent-color:#6e97ff;cursor:pointer}
+.filmctrl button,.filmctrl .moviefile{min-width:44px;min-height:44px}
+.filmctrl .moviefile{color:white}
+.filmctrl svg{width:19px;height:19px}
+#tour video{cursor:pointer;max-height:calc(93dvh - 110px)}
+@media(max-height:480px){#tour{width:min(85vw,450px)}#tour video{max-height:calc(93dvh - 110px)}}
+
